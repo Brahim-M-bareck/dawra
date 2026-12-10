@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #3ECF8E;
+  --color-on-primary: #002112;
+  --color-primary-hover: #2BC282;
+  --color-primary-container: #003822;
+  --color-on-primary-container: #3ECF8E;
+  --color-surface: #1C1C1C;
+  --color-on-surface: #EDEDED;
+  --color-surface-container: #232323;
+  --color-on-surface-container: #EDEDED;
+  --color-surface-container-high: #282828;
+  --color-on-surface-container-high: #EDEDED;
+  --color-surface-container-lowest: #161616;
+  --color-on-surface-variant: #A0A0A0;
+  --color-outline: #2E2E2E;
+  --color-outline-variant: #3E3E3E;
+  --color-success: #3ECF8E;
+  --color-on-success: #002112;
+  --color-success-container: #003822;
+  --color-on-success-container: #3ECF8E;
+  --color-pending: #282828;
+  --color-on-pending: #A0A0A0;
+  --color-error: #FF5449;
+  --color-on-error: #410002;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --radius-sm: 4px;
+  --radius: 8px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #1C1C1C;
+  color: #EDEDED;
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+button {
+  font: inherit;
+}
+
+input {
+  font: inherit;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes revealCard {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.animate-reveal { animation: revealCard 260ms cubic-bezier(0.2, 0, 0, 1) forwards; }
+.glow-primary { box-shadow: 0 0 28px rgba(62, 207, 142, 0.22); }

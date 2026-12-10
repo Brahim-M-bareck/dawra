@@ -1,0 +1,199 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mes groupes — Tontine</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#3ECF8E',
+        'on-primary': '#002112',
+        'primary-hover': '#2BC282',
+        'primary-container': '#003822',
+        'on-primary-container': '#3ECF8E',
+        'surface': '#1C1C1C',
+        'on-surface': '#EDEDED',
+        'surface-container': '#232323',
+        'on-surface-container': '#EDEDED',
+        'surface-container-high': '#282828',
+        'on-surface-container-high': '#EDEDED',
+        'surface-container-lowest': '#161616',
+        'on-surface-variant': '#A0A0A0',
+        'outline': '#2E2E2E',
+        'outline-variant': '#3E3E3E',
+        'success': '#3ECF8E',
+        'on-success': '#002112',
+        'success-container': '#003822',
+        'on-success-container': '#3ECF8E',
+        'pending': '#282828',
+        'on-pending': '#A0A0A0',
+        'error': '#FF5449',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="border-b border-outline bg-surface sticky top-0 z-20">
+      <div class="max-w-md mx-auto px-page-margin h-14 flex items-center justify-between">
+        <div class="inline-flex items-center gap-gutter-sm">
+          <div class="w-7 h-7 rounded bg-primary-container border border-primary/30 flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">toll</span>
+          </div>
+          <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Tontine</span>
+        </div>
+
+        <button type="button" aria-label="Profil de Amina Diallo" class="w-8 h-8 rounded-full bg-surface-container border border-outline-variant flex items-center justify-center font-label text-label-md text-on-surface hover:border-primary transition-colors duration-state-change cursor-pointer">
+          <span data-design-text-token="label-md">AD</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 w-full max-w-md mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+      <section class="flex flex-col gap-gutter-lg">
+        <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+          Mes groupes
+        </h1>
+
+        <div class="flex flex-col sm:flex-row gap-gutter-sm">
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors transition-transform duration-state-change ease-state-change cursor-pointer sm:flex-1">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">Créer un groupe</span>
+          </button>
+
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-transparent border border-outline-variant text-on-surface font-label text-label-lg hover:bg-surface-container-high active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors transition-transform duration-state-change ease-state-change cursor-pointer sm:shrink-0">
+            <span data-design-text-token="label-lg">Rejoindre avec un code</span>
+          </button>
+        </div>
+      </section>
+
+      <section aria-label="Liste des groupes" class="flex flex-col gap-gutter-md">
+        <!-- COMPONENT: card-interactive -->
+        <a href="#tontine-famille" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="block bg-surface-container border border-outline rounded p-gutter-lg hover:border-outline-variant hover:bg-surface-container-high active:scale-[0.99] transition-colors transition-transform duration-state-change ease-state-change">
+          <header class="flex items-start justify-between gap-gutter-sm mb-gutter-md">
+            <div class="flex flex-col gap-1">
+              <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Tontine Famille</h2>
+              <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">5 000 MRU / mois</p>
+            </div>
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container border border-primary/30 font-label text-label-md shrink-0">
+              <span data-design-text-token="label-md">Actif</span>
+            </span>
+          </header>
+          <div class="flex items-center justify-between pt-gutter-sm border-t border-outline text-on-surface-variant">
+            <span class="inline-flex items-center gap-1.5 font-body text-body-sm tabular-nums" data-design-text-token="body-sm">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">group</span>
+              6 membres
+            </span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+          </div>
+        </a>
+
+        <!-- COMPONENT: card-interactive -->
+        <a href="#cercle-des-amis" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="block bg-surface-container border border-outline rounded p-gutter-lg hover:border-outline-variant hover:bg-surface-container-high active:scale-[0.99] transition-colors transition-transform duration-state-change ease-state-change">
+          <header class="flex items-start justify-between gap-gutter-sm mb-gutter-md">
+            <div class="flex flex-col gap-1">
+              <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Cercle des Amis</h2>
+              <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">10 000 MRU / mois</p>
+            </div>
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container border border-primary/30 font-label text-label-md shrink-0">
+              <span data-design-text-token="label-md">Tirage prêt</span>
+            </span>
+          </header>
+          <div class="flex items-center justify-between pt-gutter-sm border-t border-outline text-on-surface-variant">
+            <span class="inline-flex items-center gap-1.5 font-body text-body-sm tabular-nums" data-design-text-token="body-sm">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">group</span>
+              8 membres
+            </span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+          </div>
+        </a>
+
+        <!-- COMPONENT: card-interactive -->
+        <a href="#collegues-bureau" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="block bg-surface-container border border-outline rounded p-gutter-lg hover:border-outline-variant hover:bg-surface-container-high active:scale-[0.99] transition-colors transition-transform duration-state-change ease-state-change">
+          <header class="flex items-start justify-between gap-gutter-sm mb-gutter-md">
+            <div class="flex flex-col gap-1">
+              <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Collègues Bureau</h2>
+              <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">2 500 MRU / mois</p>
+            </div>
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-pending text-on-pending border border-outline font-label text-label-md shrink-0">
+              <span data-design-text-token="label-md">En attente</span>
+            </span>
+          </header>
+          <div class="flex items-center justify-between pt-gutter-sm border-t border-outline text-on-surface-variant">
+            <span class="inline-flex items-center gap-1.5 font-body text-body-sm tabular-nums" data-design-text-token="body-sm">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">group</span>
+              10 membres
+            </span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+          </div>
+        </a>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>

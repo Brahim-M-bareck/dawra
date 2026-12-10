@@ -1,0 +1,234 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tirage au sort — Tontine</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#3ECF8E',
+        'on-primary': '#002112',
+        'primary-hover': '#2BC282',
+        'primary-container': '#003822',
+        'on-primary-container': '#3ECF8E',
+        'surface': '#1C1C1C',
+        'on-surface': '#EDEDED',
+        'surface-container': '#232323',
+        'on-surface-container': '#EDEDED',
+        'surface-container-high': '#282828',
+        'on-surface-container-high': '#EDEDED',
+        'surface-container-lowest': '#161616',
+        'on-surface-variant': '#A0A0A0',
+        'outline': '#2E2E2E',
+        'outline-variant': '#3E3E3E',
+        'success': '#3ECF8E',
+        'on-success': '#002112',
+        'success-container': '#003822',
+        'on-success-container': '#3ECF8E',
+        'pending': '#282828',
+        'on-pending': '#A0A0A0',
+        'error': '#FF5449',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .glow-primary { box-shadow: 0 0 28px rgba(62, 207, 142, 0.22); }
+    @keyframes revealCard {
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-reveal { animation: revealCard 260ms cubic-bezier(0.2, 0, 0, 1) forwards; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <main class="min-h-[1024px] flex flex-col items-center justify-center px-gutter-xl py-section" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="w-full max-w-4xl flex flex-col items-center gap-gutter-xl">
+      <!-- Header -->
+      <header class="flex flex-col items-center text-center gap-gutter-sm">
+        <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container border border-outline font-label text-label-md text-on-surface">
+          <span class="relative flex h-2 w-2" aria-hidden="true">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+          </span>
+          <span data-design-text-token="label-md">Tontine Famille · En direct</span>
+        </span>
+
+        <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-on-surface" data-design-text-token="display-lg">
+          Tirage au sort
+        </h1>
+
+        <p id="draw-subtitle" class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+          Ordre officiel des bénéficiaires révélé un par un
+        </p>
+      </header>
+
+      <!-- Shuffle Ticker Banner -->
+      <div id="shuffle-banner" class="hidden w-full max-w-md bg-surface-container border border-primary/40 rounded p-gutter-lg text-center glow-primary">
+        <p class="font-label text-label-md text-primary mb-1" data-design-text-token="label-md">Mélange en cours…</p>
+        <p id="shuffle-name" class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Amina Diallo</p>
+      </div>
+
+      <!-- Revealed Order Grid -->
+      <ol id="results-grid" class="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
+        <li class="bg-surface-container border border-primary/50 rounded p-gutter-xl flex items-center gap-gutter-lg glow-primary">
+          <span class="w-12 h-12 rounded bg-primary text-on-primary flex items-center justify-center font-mono text-headline-lg tabular-nums shrink-0" data-design-text-token="headline-lg">1</span>
+          <div class="flex flex-col">
+            <span class="font-label text-label-md text-primary" data-design-text-token="label-md">1er tour</span>
+            <span class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Fatou Sow</span>
+          </div>
+        </li>
+
+        <li class="bg-surface-container border border-primary/35 rounded p-gutter-xl flex items-center gap-gutter-lg glow-primary">
+          <span class="w-12 h-12 rounded bg-primary-container border border-primary/40 text-primary flex items-center justify-center font-mono text-headline-lg tabular-nums shrink-0" data-design-text-token="headline-lg">2</span>
+          <div class="flex flex-col">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">2e tour</span>
+            <span class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Amina Diallo</span>
+          </div>
+        </li>
+
+        <li class="bg-surface-container border border-primary/35 rounded p-gutter-xl flex items-center gap-gutter-lg glow-primary">
+          <span class="w-12 h-12 rounded bg-primary-container border border-primary/40 text-primary flex items-center justify-center font-mono text-headline-lg tabular-nums shrink-0" data-design-text-token="headline-lg">3</span>
+          <div class="flex flex-col">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">3e tour</span>
+            <span class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Cheikh Ndiaye</span>
+          </div>
+        </li>
+
+        <li class="bg-surface-container border border-primary/35 rounded p-gutter-xl flex items-center gap-gutter-lg glow-primary">
+          <span class="w-12 h-12 rounded bg-primary-container border border-primary/40 text-primary flex items-center justify-center font-mono text-headline-lg tabular-nums shrink-0" data-design-text-token="headline-lg">4</span>
+          <div class="flex flex-col">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">4e tour</span>
+            <span class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Mariam Kane</span>
+          </div>
+        </li>
+
+        <li class="bg-surface-container border border-primary/35 rounded p-gutter-xl flex items-center gap-gutter-lg glow-primary">
+          <span class="w-12 h-12 rounded bg-primary-container border border-primary/40 text-primary flex items-center justify-center font-mono text-headline-lg tabular-nums shrink-0" data-design-text-token="headline-lg">5</span>
+          <div class="flex flex-col">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">5e tour</span>
+            <span class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Moussa Ba</span>
+          </div>
+        </li>
+
+        <li class="bg-surface-container border border-primary/35 rounded p-gutter-xl flex items-center gap-gutter-lg glow-primary">
+          <span class="w-12 h-12 rounded bg-primary-container border border-primary/40 text-primary flex items-center justify-center font-mono text-headline-lg tabular-nums shrink-0" data-design-text-token="headline-lg">6</span>
+          <div class="flex flex-col">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">6e tour</span>
+            <span class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Oumar Sy</span>
+          </div>
+        </li>
+      </ol>
+
+      <!-- Actions -->
+      <div class="flex flex-wrap items-center justify-center gap-gutter-md pt-gutter-md">
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="replayDrawAnimation()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-transparent border border-outline-variant text-on-surface font-label text-label-lg hover:bg-surface-container-high active:scale-[0.98] transition-colors transition-transform duration-state-change cursor-pointer">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+          <span data-design-text-token="label-lg">Relancer le tirage</span>
+        </button>
+
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors transition-transform duration-state-change ease-state-change cursor-pointer">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg">Retour au groupe</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const members = ['Fatou Sow', 'Amina Diallo', 'Cheikh Ndiaye', 'Mariam Kane', 'Moussa Ba', 'Oumar Sy'];
+
+    function replayDrawAnimation() {
+      const banner = document.getElementById('shuffle-banner');
+      const shuffleName = document.getElementById('shuffle-name');
+      const grid = document.getElementById('results-grid');
+      const items = Array.from(grid.children);
+
+      items.forEach(item => item.classList.add('opacity-0'));
+      banner.classList.remove('hidden');
+
+      let ticks = 0;
+      const interval = setInterval(() => {
+        shuffleName.textContent = members[ticks % members.length];
+        ticks++;
+        if (ticks >= 14) {
+          clearInterval(interval);
+          banner.classList.add('hidden');
+          const shuffled = [...members].sort(() => Math.random() - 0.5);
+          items.forEach((item, idx) => {
+            setTimeout(() => {
+              item.querySelector('span.font-headline').textContent = shuffled[idx];
+              item.classList.remove('opacity-0');
+              item.classList.add('animate-reveal');
+            }, idx * 240);
+          });
+        }
+      }, 90);
+    }
+  </script>
+
+
+</body></html>

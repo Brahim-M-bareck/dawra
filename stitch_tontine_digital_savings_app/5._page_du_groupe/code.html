@@ -1,0 +1,364 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tontine Famille — Tontine</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#3ECF8E',
+        'on-primary': '#002112',
+        'primary-hover': '#2BC282',
+        'primary-container': '#003822',
+        'on-primary-container': '#3ECF8E',
+        'surface': '#1C1C1C',
+        'on-surface': '#EDEDED',
+        'surface-container': '#232323',
+        'on-surface-container': '#EDEDED',
+        'surface-container-high': '#282828',
+        'on-surface-container-high': '#EDEDED',
+        'surface-container-lowest': '#161616',
+        'on-surface-variant': '#A0A0A0',
+        'outline': '#2E2E2E',
+        'outline-variant': '#3E3E3E',
+        'success': '#3ECF8E',
+        'on-success': '#002112',
+        'success-container': '#003822',
+        'on-success-container': '#3ECF8E',
+        'pending': '#282828',
+        'on-pending': '#A0A0A0',
+        'error': '#FF5449',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top App Bar -->
+    <header class="border-b border-outline bg-surface sticky top-0 z-20">
+      <div class="max-w-md mx-auto px-page-margin h-14 flex items-center justify-between">
+        <a href="#mes-groupes" class="inline-flex items-center gap-1.5 font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg">Mes groupes</span>
+        </a>
+        <div class="w-8 h-8 rounded-full bg-surface-container border border-outline-variant flex items-center justify-center font-label text-label-md text-on-surface">
+          <span data-design-text-token="label-md">AD</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 w-full max-w-md mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+      <!-- Group Header Card -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface-container border border-outline rounded p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-1">
+            <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+              Tontine Famille
+            </h1>
+            <p class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">
+              5 000 MRU / mois
+            </p>
+          </div>
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container border border-primary/30 font-label text-label-md shrink-0">
+            <span data-design-text-token="label-md">6 membres</span>
+          </span>
+        </div>
+
+        <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Code :</span>
+            <code class="px-2 py-0.5 rounded-sm bg-surface-container-lowest border border-outline font-mono text-mono-md text-on-surface" data-design-text-token="mono-md">TONT-8492</code>
+          </div>
+          <button id="group-copy-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="copyGroupCode()" class="inline-flex items-center gap-1.5 px-gutter-md py-1 rounded bg-transparent border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-container-high active:scale-[0.98] transition-colors transition-transform duration-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">content_copy</span>
+            <span id="group-copy-label" data-design-text-token="label-md">Copier</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Section: Cotisations du mois -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">
+            Cotisations du mois
+          </h2>
+
+          <!-- COMPONENT: badge-dot -->
+          <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="En direct" class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-surface-container border border-outline font-label text-label-md text-on-surface">
+            <span class="relative flex h-2 w-2" aria-hidden="true">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+            </span>
+            <span data-design-text-token="label-md">En direct</span>
+          </span>
+        </div>
+
+        <!-- COMPONENT: table-standard -->
+        <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-surface-container border border-outline rounded overflow-hidden">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline bg-surface-container-high/50">
+                <th scope="col" class="pl-gutter-md pr-gutter-xs py-2.5 font-label text-label-md text-on-surface-variant">
+                  <span data-design-text-token="label-md">Membre</span>
+                </th>
+                <th scope="col" class="px-gutter-xs py-2.5 font-label text-label-md text-on-surface-variant">
+                  <span data-design-text-token="label-md">Statut</span>
+                </th>
+                <th scope="col" class="pl-gutter-xs pr-gutter-md py-2.5 font-label text-label-md text-on-surface-variant text-right">
+                  <span data-design-text-token="label-md">Action</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline">
+              <tr>
+                <td class="pl-gutter-md pr-gutter-xs py-3">
+                  <div class="flex items-center gap-gutter-xs sm:gap-gutter-sm">
+                    <span class="w-6 h-6 rounded-full bg-primary-container border border-primary/30 flex items-center justify-center font-label text-label-sm text-primary shrink-0">AD</span>
+                    <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Amina Diallo</span>
+                  </div>
+                </td>
+                <td class="px-gutter-xs py-3">
+                  <span data-status-badge class="inline-flex items-center px-2 py-0.5 rounded-full bg-success-container text-on-success-container border border-primary/30 font-label text-label-sm" data-design-text-token="label-sm">Payé</span>
+                </td>
+                <td class="pl-gutter-xs pr-gutter-md py-3 text-right">
+                  <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                    <input type="checkbox" checked onchange="toggleContribution(this)" class="w-4 h-4 rounded-sm bg-surface-container-lowest border-outline-variant text-primary focus:ring-primary focus:ring-offset-0">
+                    <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">A cotisé</span>
+                  </label>
+                </td>
+              </tr>
+
+              <tr>
+                <td class="pl-gutter-md pr-gutter-xs py-3">
+                  <div class="flex items-center gap-gutter-xs sm:gap-gutter-sm">
+                    <span class="w-6 h-6 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center font-label text-label-sm text-on-surface shrink-0">MB</span>
+                    <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Moussa Ba</span>
+                  </div>
+                </td>
+                <td class="px-gutter-xs py-3">
+                  <span data-status-badge class="inline-flex items-center px-2 py-0.5 rounded-full bg-success-container text-on-success-container border border-primary/30 font-label text-label-sm" data-design-text-token="label-sm">Payé</span>
+                </td>
+                <td class="pl-gutter-xs pr-gutter-md py-3 text-right">
+                  <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                    <input type="checkbox" checked onchange="toggleContribution(this)" class="w-4 h-4 rounded-sm bg-surface-container-lowest border-outline-variant text-primary focus:ring-primary focus:ring-offset-0">
+                    <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">A cotisé</span>
+                  </label>
+                </td>
+              </tr>
+
+              <tr>
+                <td class="pl-gutter-md pr-gutter-xs py-3">
+                  <div class="flex items-center gap-gutter-xs sm:gap-gutter-sm">
+                    <span class="w-6 h-6 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center font-label text-label-sm text-on-surface shrink-0">FS</span>
+                    <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Fatou Sow</span>
+                  </div>
+                </td>
+                <td class="px-gutter-xs py-3">
+                  <span data-status-badge class="inline-flex items-center px-2 py-0.5 rounded-full bg-success-container text-on-success-container border border-primary/30 font-label text-label-sm" data-design-text-token="label-sm">Payé</span>
+                </td>
+                <td class="pl-gutter-xs pr-gutter-md py-3 text-right">
+                  <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                    <input type="checkbox" checked onchange="toggleContribution(this)" class="w-4 h-4 rounded-sm bg-surface-container-lowest border-outline-variant text-primary focus:ring-primary focus:ring-offset-0">
+                    <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">A cotisé</span>
+                  </label>
+                </td>
+              </tr>
+
+              <tr>
+                <td class="pl-gutter-md pr-gutter-xs py-3">
+                  <div class="flex items-center gap-gutter-xs sm:gap-gutter-sm">
+                    <span class="w-6 h-6 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center font-label text-label-sm text-on-surface shrink-0">OS</span>
+                    <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Oumar Sy</span>
+                  </div>
+                </td>
+                <td class="px-gutter-xs py-3">
+                  <span data-status-badge class="inline-flex items-center px-2 py-0.5 rounded-full bg-pending text-on-pending border border-outline font-label text-label-sm" data-design-text-token="label-sm">En attente</span>
+                </td>
+                <td class="pl-gutter-xs pr-gutter-md py-3 text-right">
+                  <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                    <input type="checkbox" onchange="toggleContribution(this)" class="w-4 h-4 rounded-sm bg-surface-container-lowest border-outline-variant text-primary focus:ring-primary focus:ring-offset-0">
+                    <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">A cotisé</span>
+                  </label>
+                </td>
+              </tr>
+
+              <tr>
+                <td class="pl-gutter-md pr-gutter-xs py-3">
+                  <div class="flex items-center gap-gutter-xs sm:gap-gutter-sm">
+                    <span class="w-6 h-6 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center font-label text-label-sm text-on-surface shrink-0">MK</span>
+                    <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Mariam Kane</span>
+                  </div>
+                </td>
+                <td class="px-gutter-xs py-3">
+                  <span data-status-badge class="inline-flex items-center px-2 py-0.5 rounded-full bg-success-container text-on-success-container border border-primary/30 font-label text-label-sm" data-design-text-token="label-sm">Payé</span>
+                </td>
+                <td class="pl-gutter-xs pr-gutter-md py-3 text-right">
+                  <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                    <input type="checkbox" checked onchange="toggleContribution(this)" class="w-4 h-4 rounded-sm bg-surface-container-lowest border-outline-variant text-primary focus:ring-primary focus:ring-offset-0">
+                    <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">A cotisé</span>
+                  </label>
+                </td>
+              </tr>
+
+              <tr>
+                <td class="pl-gutter-md pr-gutter-xs py-3">
+                  <div class="flex items-center gap-gutter-xs sm:gap-gutter-sm">
+                    <span class="w-6 h-6 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center font-label text-label-sm text-on-surface shrink-0">CN</span>
+                    <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Cheikh Ndiaye</span>
+                  </div>
+                </td>
+                <td class="px-gutter-xs py-3">
+                  <span data-status-badge class="inline-flex items-center px-2 py-0.5 rounded-full bg-pending text-on-pending border border-outline font-label text-label-sm" data-design-text-token="label-sm">En attente</span>
+                </td>
+                <td class="pl-gutter-xs pr-gutter-md py-3 text-right">
+                  <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                    <input type="checkbox" onchange="toggleContribution(this)" class="w-4 h-4 rounded-sm bg-surface-container-lowest border-outline-variant text-primary focus:ring-primary focus:ring-offset-0">
+                    <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">A cotisé</span>
+                  </label>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section: Ordre de passage -->
+      <section class="flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">
+          Ordre de passage
+        </h2>
+
+        <ol class="bg-surface-container border border-outline rounded divide-y divide-outline">
+          <li class="px-gutter-lg py-2.5 flex items-center justify-between">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-6 h-6 rounded-sm bg-primary-container border border-primary/30 flex items-center justify-center font-mono text-label-md text-primary tabular-nums" data-design-text-token="label-md">1</span>
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Fatou Sow</span>
+            </div>
+            <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Mois en cours</span>
+          </li>
+          <li class="px-gutter-lg py-2.5 flex items-center gap-gutter-md">
+            <span class="w-6 h-6 rounded-sm bg-surface-container-high border border-outline flex items-center justify-center font-mono text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">2</span>
+            <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Amina Diallo</span>
+          </li>
+          <li class="px-gutter-lg py-2.5 flex items-center gap-gutter-md">
+            <span class="w-6 h-6 rounded-sm bg-surface-container-high border border-outline flex items-center justify-center font-mono text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">3</span>
+            <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Cheikh Ndiaye</span>
+          </li>
+          <li class="px-gutter-lg py-2.5 flex items-center gap-gutter-md">
+            <span class="w-6 h-6 rounded-sm bg-surface-container-high border border-outline flex items-center justify-center font-mono text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">4</span>
+            <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Mariam Kane</span>
+          </li>
+          <li class="px-gutter-lg py-2.5 flex items-center gap-gutter-md">
+            <span class="w-6 h-6 rounded-sm bg-surface-container-high border border-outline flex items-center justify-center font-mono text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">5</span>
+            <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Moussa Ba</span>
+          </li>
+          <li class="px-gutter-lg py-2.5 flex items-center gap-gutter-md">
+            <span class="w-6 h-6 rounded-sm bg-surface-container-high border border-outline flex items-center justify-center font-mono text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">6</span>
+            <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Oumar Sy</span>
+          </li>
+        </ol>
+
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors transition-transform duration-state-change ease-state-change cursor-pointer">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">casino</span>
+          <span data-design-text-token="label-lg">Tirer au sort</span>
+        </button>
+      </section>
+
+      <!-- Footer Disclaimer -->
+      <footer class="pt-gutter-sm pb-gutter-lg text-center">
+        <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+          Cette app suit les cotisations, elle ne déplace pas d&#39;argent.
+        </p>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    function copyGroupCode() {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText('TONT-8492').catch(() => {});
+      }
+      const label = document.getElementById('group-copy-label');
+      label.textContent = 'Copié !';
+      setTimeout(() => { label.textContent = 'Copier'; }, 1800);
+    }
+
+    function toggleContribution(checkbox) {
+      const row = checkbox.closest('tr');
+      const badge = row.querySelector('[data-status-badge]');
+      if (checkbox.checked) {
+        badge.textContent = 'Payé';
+        badge.className = 'inline-flex items-center px-2 py-0.5 rounded-full bg-success-container text-on-success-container border border-primary/30 font-label text-label-sm';
+      } else {
+        badge.textContent = 'En attente';
+        badge.className = 'inline-flex items-center px-2 py-0.5 rounded-full bg-pending text-on-pending border border-outline font-label text-label-sm';
+      }
+    }
+  </script>
+
+
+</body></html>
