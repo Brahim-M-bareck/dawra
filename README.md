@@ -37,3 +37,6 @@ après vérification. Sans URL locale, ce test est ignoré.
 La configuration Supabase locale autorise la redirection vers le serveur Vite.
 La publication sur un projet hébergé nécessite une session CLI authentifiée et
 la sélection du projet concerné.
+
+Pour la démo locale, les liens magiques sont reçus dans la boîte de test
+**http://localhost:54324**, et non dans une boîte email externe.
