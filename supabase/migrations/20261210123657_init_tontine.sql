@@ -133,6 +133,6 @@ grant insert on public.contributions to authenticated;
 grant update(paid) on public.contributions to authenticated;
 revoke all on function public.create_group(text,numeric), public.join_group(text), public.run_draw(uuid) from public, anon;
 grant execute on function public.create_group(text,numeric), public.join_group(text), public.run_draw(uuid) to authenticated;
-revoke all on all functions in schema private from public, anon;
+revoke all on function private.is_member(uuid), private.is_admin(uuid), private.shares_group(uuid), private.new_profile() from public, anon;
 grant execute on function private.is_member(uuid), private.is_admin(uuid), private.shares_group(uuid) to authenticated;
 alter publication supabase_realtime add table public.contributions, public.draw_order, public.members;

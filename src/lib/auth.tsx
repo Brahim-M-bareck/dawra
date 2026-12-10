@@ -1,4 +1,10 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  type ReactNode,
+} from 'react'
 import type { Session } from '@supabase/supabase-js'
 import { supabase } from './supabase'
 import { ErrorMessage, Loading } from '../components/ui'
@@ -12,13 +18,35 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [error, setError] = useState('')
   useEffect(() => {
     let active = true
-    const { data } = supabase.auth.onAuthStateChange((_event, next) => { if (active) { setSession(next); setLoading(false) } })
-    supabase.auth.getSession().then(({ data, error }) => {
-      if (!active) return
-      if (error) setError(message(error))
-      setSession(data.session); setLoading(false)
-    }).catch(error => { if (active) { setError(message(error)); setLoading(false) } })
-    return () => { active = false; data.subscription.unsubscribe() }
+    const { data } = supabase.auth.onAuthStateChange((_event, next) => {
+      if (active) {
+        setSession(next)
+        setLoading(false)
+      }
+    })
+    supabase.auth
+      .getSession()
+      .then(({ data, error }) => {
+        if (!active) return
+        if (error) setError(message(error))
+        setSession(data.session)
+        setLoading(false)
+      })
+      .catch((error) => {
+        if (active) {
+          setError(message(error))
+          setLoading(false)
+        }
+      })
+    return () => {
+      active = false
+      data.subscription.unsubscribe()
+    }
   }, [])
-  return <AuthContext.Provider value={session}>{error && <ErrorMessage text={error} />}{loading ? <Loading /> : children}</AuthContext.Provider>
+  return (
+    <AuthContext.Provider value={session}>
+      {error && <ErrorMessage text={error} />}
+      {loading ? <Loading /> : children}
+    </AuthContext.Provider>
+  )
 }
