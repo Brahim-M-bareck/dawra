@@ -74,3 +74,10 @@ input {
 }
 .animate-reveal { animation: revealCard 260ms cubic-bezier(0.2, 0, 0, 1) forwards; }
 .glow-primary { box-shadow: 0 0 28px rgba(62, 207, 142, 0.22); }
+
+:focus-visible { outline: 2px solid #3ECF8E; outline-offset: 3px; }
+button, a, input[type="checkbox"] { cursor: pointer; }
+.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1; overflow: hidden; vertical-align: middle; flex-shrink: 0; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

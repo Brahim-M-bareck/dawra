@@ -127,7 +127,7 @@ begin
   return query select * from public.draw_order where group_id = p_group_id order by position;
 end;
 $$;
-revoke all on all tables in schema public from anon, authenticated;
+revoke all on public.profiles, public.groups, public.members, public.contributions, public.draw_order from anon, authenticated;
 grant select on public.profiles, public.groups, public.members, public.contributions, public.draw_order to authenticated;
 grant insert on public.contributions to authenticated;
 grant update(paid) on public.contributions to authenticated;
